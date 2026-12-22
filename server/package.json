@@ -1,0 +1,17 @@
+{
+  "name": "job-tracker-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "test": "node --test --test-force-exit tests/jobs.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "job-tracker": "file:..",
+    "mongoose": "^8.19.0"
+  }
+}
