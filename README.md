@@ -2,6 +2,8 @@
 
 Every job you apply to is a card, and every stage is a folder. Drag a card from "Applied" to "Interview" and it is saved.
 
+**All my projects:** [reda-bouich.vercel.app](https://reda-bouich.vercel.app/)
+
 ![The board with five folders](docs/board.png)
 
 ## What it does
