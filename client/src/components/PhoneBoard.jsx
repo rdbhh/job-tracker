@@ -2,25 +2,23 @@ import { t } from '../i18n'
 import { STAGES } from '../stages'
 import { PaperFace, Paperclip } from './JobCard'
 
-// The phone version of the board: one folder on screen, picked with the tabs down the right side.
+// The phone version of the board: one folder on screen, picked with the tabs across its top.
 export default function PhoneBoard({ jobs, filtered, tab, onTab, onMove, onOpen, children }) {
   const stage = STAGES.find((s) => s.id === tab)
   const here = jobs.filter((job) => job.status === tab)
 
   return (
-    <main className="sp">
-      {/* First in the page so the keyboard reaches the tabs first. CSS puts them on the right. */}
+    <main className="cab">
       <nav aria-label={t('stages')} className="tabs">
         {STAGES.map((s) => (
-          <button key={s.id} type="button" aria-pressed={s.id === tab} onClick={() => onTab(s.id)} style={s.side}>
-            <span className="tabular-nums">
-              {s.name} {jobs.filter((job) => job.status === s.id).length}
-            </span>
+          <button key={s.id} type="button" aria-pressed={s.id === tab} onClick={() => onTab(s.id)} style={{ '--c': s.folder }}>
+            <span>{s.name}</span>
+            <span className="n">{jobs.filter((job) => job.status === s.id).length}</span>
           </button>
         ))}
       </nav>
 
-      <div className="bd" style={stage.side}>
+      <div className="bd" style={{ '--on': stage.folder }}>
         <section aria-label={stage.name}>
           {here.length === 0 ? (
             <p className="empty leading-snug">

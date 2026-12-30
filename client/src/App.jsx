@@ -158,7 +158,7 @@ export default function App() {
   if (!lang) return null
 
   return (
-    <div className={`flex min-h-dvh flex-col${phone ? ' side' : ''}`}>
+    <div className={`flex min-h-dvh flex-col${phone ? ' folders' : ''}`}>
       <Header
         lang={lang}
         onLang={changeLanguage}
