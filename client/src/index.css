@@ -1,4 +1,14 @@
 @import 'tailwindcss';
+/* Fonts for the phone look, bundled so they work offline. */
+@import '@fontsource/zilla-slab/600.css';
+@import '@fontsource/public-sans/400.css';
+@import '@fontsource/public-sans/500.css';
+@import '@fontsource/public-sans/600.css';
+@import '@fontsource/public-sans/700.css';
+@import '@fontsource/noto-kufi-arabic/arabic-400.css';
+@import '@fontsource/noto-kufi-arabic/arabic-500.css';
+@import '@fontsource/noto-kufi-arabic/arabic-600.css';
+@import '@fontsource/noto-kufi-arabic/arabic-700.css';
 
 @theme {
   --font-sans: 'Public Sans Variable', sans-serif;
@@ -41,9 +51,117 @@ button {
   }
 }
 
+/* ---- EN | FR | ع ---- */
+
+.lang { display: flex; align-items: center; }
+.lang button { position: relative; min-width: 28px; height: 32px; padding: 0 4px; border-radius: 6px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--color-soft); }
+.lang button[aria-pressed='true'] { font-weight: 700; color: var(--color-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+/* A taller area to tap than to see. */
+.lang button::after { content: ''; position: absolute; inset: -6px 0; }
+.lang button + button::before { content: ''; position: absolute; inset-inline-start: 0; top: 10px; bottom: 10px; width: 1px; background: var(--color-rule); }
+
+/* ---- Arabic ---- Latin letters keep their font, Arabic letters use Noto Kufi Arabic. */
+
+:root[lang='ar'] {
+  --font-sans: 'Public Sans Variable', 'Noto Kufi Arabic', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Kufi Arabic', sans-serif;
+}
+:root[lang='ar'] .side { font-family: 'Public Sans', 'Noto Kufi Arabic', system-ui, sans-serif; }
+:root[lang='ar'] .side :is(.job .co, .form h2) { font-family: 'Zilla Slab', 'Noto Kufi Arabic', serif; line-height: 1.5; }
+[dir='rtl'] .field { text-align: right; }
+
 dialog::backdrop {
   background: rgb(28 43 57 / 0.5);
 }
+
+/* ---- Phone: the "Side tabs" look. App puts .side on its root only on a phone. ---- */
+
+:root:has(.side) { color-scheme: dark; background: #0f1214; }
+:root:has(.side) body { background: #0f1214; color: #e9e8e3; }
+
+.side {
+  --ground: #0f1214; --sheet: #1b2126; --tx: #e9e8e3; --mut: #a7adb0; --edge: #4c565d; --field: #1f252a;
+  --go: #a3a9a7; --gotx: #14181b; --warn: #e8a08c; --r: 10px;
+  /* The shared colour names, so error text, focus rings and lines work on dark. */
+  --color-ink: var(--tx); --color-soft: var(--mut); --color-rule: var(--edge); --color-flag: var(--warn);
+  font-family: 'Public Sans', system-ui, sans-serif;
+  color: var(--tx);
+}
+.side .btn { border-radius: var(--r); }
+.side .btn-line { background: transparent; border-color: var(--edge); }
+.side .btn-dark { background: var(--go); color: var(--gotx); }
+.side .btn.bg-flag { color: #22120d; }
+.side .field { height: 46px; border: 1px solid var(--edge); border-radius: var(--r); background: var(--field); font-size: 16px; }
+.side textarea.field { height: auto; }
+.side .field::placeholder { color: var(--mut); }
+.side .field[aria-invalid='true'] { border-color: var(--warn); }
+.side .note, .side .ask { background: var(--sheet); }
+
+.side .hd { padding: 18px 18px 16px; }
+.side .brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.side .brand h1 { font-family: 'Zilla Slab', serif; font-size: 38px; line-height: 1; font-weight: 600; letter-spacing: -.01em; }
+.side .sum { margin: 4px 0 16px; color: var(--mut); }
+.side .fol { padding: 0 14px; border-radius: 10px; background: #3b2923; color: #e8a08c; }
+.side .fol[aria-pressed=true] { background: #e8a08c; color: #22120d; }
+.side .find { position: relative; }
+.side .find svg { position: absolute; inset-inline-start: 14px; top: 14px; width: 18px; height: 18px; fill: none; stroke: var(--mut); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.side .find input { border-color: transparent; padding-inline-start: 42px; }
+
+.side .sp { display: grid; grid-template-columns: minmax(0, 1fr) 48px; flex: 1 0 auto; align-items: start; }
+.side .bd { grid-column: 1; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; background: var(--d); border-start-end-radius: 12px; padding: 16px 12px 8px; }
+/* Sticky, so another stage stays one tap away after scrolling down. */
+.side .tabs { grid-column: 2; grid-row: 1; position: sticky; top: 0; display: block; background: none; padding: 12px 0; }
+/* In landscape the five tabs are taller than the screen, so let them scroll with the page. */
+@media (max-height: 620px) { .side .tabs { position: static; } }
+.side .tabs button { position: relative; display: block; width: 42px; height: 94px; margin-bottom: 4px; background: var(--d); color: var(--c); border-start-end-radius: 10px; border-end-end-radius: 10px; }
+.side .tabs button span { position: absolute; left: 50%; top: 50%; width: 90px; height: 20px; margin: -10px 0 0 -45px; line-height: 20px; text-align: center; white-space: nowrap; transform: rotate(90deg); font-size: 14px; font-weight: 500; }
+.side .tabs [aria-pressed=true] { width: 48px; color: #fff; }
+.side .tabs [aria-pressed=true] span { font-weight: 700; font-size: 15px; }
+
+.side .job { position: relative; margin-bottom: 14px; padding: 16px 14px 12px; background: var(--p); border-radius: 3px; box-shadow: 0 6px 14px -6px rgb(0 0 0/.55); }
+.side .clip { position: absolute; inset-inline-end: 16px; top: -9px; width: 17px; height: 42px; color: var(--c); pointer-events: none; stroke-width: 1.8; fill: none; stroke: currentColor; stroke-linecap: round; }
+.side .job .co { padding-inline-end: 32px; font-family: 'Zilla Slab', serif; font-size: 23px; line-height: 1.1; font-weight: 600; }
+.side .role { margin-top: 3px; }
+.side .meta { display: block; margin-top: 10px; color: #cfd2d1; }
+.side .meta span { display: block; padding: 5px 0; border-top: 1px solid rgb(255 255 255/.16); }
+.side .fu { display: block; width: max-content; max-width: 100%; margin: 8px 0 2px; padding: 8px 12px; background: #c2ab74; color: #1d1808; font-weight: 600; font-size: 15px; transform: rotate(-1.2deg); }
+.side .mv { margin-top: 10px; }
+.side .mv select { height: 44px; font-size: 15px; background: rgb(0 0 0/.2); border-color: rgb(255 255 255/.24); }
+.side .empty { padding: 6px 4px 20px; }
+
+.side .bk { margin-top: auto; padding: 0; }
+.side .bk-row { gap: 8px; }
+.side .bk-row button { flex: 1; justify-content: center; gap: 6px; font-size: 14px; color: #e2e2dd; }
+.side .ask { margin-bottom: 4px; }
+
+.side .add { padding: 12px 12px 16px; background: var(--ground); }
+.side .add button { height: 56px; font-size: 18px; font-weight: 600; }
+
+.side .form { background: var(--sheet); color: var(--tx); }
+.side .form h2 { font-family: 'Zilla Slab', serif; font-weight: 600; font-size: 30px; }
+/* Grey until there is something to save, then almost white. */
+.side .form .btn-dark.changed { background: #f5f6f6; }
+
+/* The switch sits beside the title; the follow-up button keeps the far end. */
+.side .brand { justify-content: flex-start; }
+.side .brand .fol { margin-inline-start: auto; }
+
+/* Narrow phones: tighten the title row so the switch and the button stay beside the title. */
+@media (max-width: 379px) {
+  .side .brand { gap: 6px; }
+  .side .brand .fol { padding: 0 9px; font-size: 14px; }
+  .side .lang button { min-width: 24px; padding: 0 2px; }
+}
+
+/* Longer stage names need taller tabs. */
+:root:is([lang='fr'], [lang='ar']) .side .tabs button { height: 108px; }
+:root:is([lang='fr'], [lang='ar']) .side .tabs button span { width: 104px; margin-left: -52px; }
+@media (max-height: 690px) { :root:is([lang='fr'], [lang='ar']) .side .tabs { position: static; } }
+
+/* Mirrored for Arabic: tabs read the other way, the slip and the paperclip lean the other way. */
+[dir='rtl'] .side .tabs button span { transform: rotate(-90deg); }
+[dir='rtl'] .side .clip { transform: scaleX(-1); }
+[dir='rtl'] .side .fu { transform: rotate(1.2deg); }
 
 @media (prefers-reduced-motion: reduce) {
   * {

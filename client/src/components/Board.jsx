@@ -1,5 +1,6 @@
 import { DndContext, DragOverlay, MouseSensor, TouchSensor, pointerWithin, useSensor, useSensors } from '@dnd-kit/core'
 import { useState } from 'react'
+import { t } from '../i18n'
 import { STAGES } from '../stages'
 import Folder from './Folder'
 import { CardFace } from './JobCard'
@@ -14,6 +15,18 @@ export default function Board({ jobs, filtered, onMove, onOpen }) {
     useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }),
   )
 
+  const stageName = (over) => STAGES.find((s) => s.id === over?.id)?.name
+  const say = (key, active, over) => t(key, { company: active.data.current.job.company, stage: stageName(over) })
+  const accessibility = {
+    screenReaderInstructions: { draggable: t('dragHelp') },
+    announcements: {
+      onDragStart: ({ active }) => say('dragStart', active),
+      onDragOver: ({ active, over }) => (over ? say('dragOver', active, over) : undefined),
+      onDragEnd: ({ active, over }) => say(over ? 'dragEnd' : 'dragCancel', active, over),
+      onDragCancel: ({ active }) => say('dragCancel', active),
+    },
+  }
+
   function handleDragEnd({ over }) {
     // "over" is the folder under the pointer, or null if the card was dropped outside.
     if (over && dragged) onMove(dragged, over.id)
@@ -23,6 +36,7 @@ export default function Board({ jobs, filtered, onMove, onOpen }) {
   return (
     <DndContext
       sensors={sensors}
+      accessibility={accessibility}
       collisionDetection={pointerWithin}
       onDragStart={({ active }) => setDragged(active.data.current.job)}
       onDragEnd={handleDragEnd}
